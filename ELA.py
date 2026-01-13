@@ -73,6 +73,7 @@ class ELA_APP:
         # after opeen file dialog, I can't select any file in here 
         # how to fix it?
         # ensure patterns are provided as a tuple/list so GTK/Tk shows files
+        # corrected: added filetypes parameter as a list of tuples
         file_path = filedialog.askopenfilename(initialdir = "/",
                                                filetypes=[("Image Files", ("*.jpg", "*.jpeg", "*.png")), ("All files", "*")])
         if not file_path:
