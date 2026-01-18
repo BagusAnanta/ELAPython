@@ -4,6 +4,7 @@ from tkinter import filedialog, ttk
 from PIL import Image, ImageTk, ImageChops, ImageEnhance, ImageDraw
 import numpy as np
 from PIL.ExifTags import TAGS
+from pdf2image import convert_from_path
 
 class ELA_APP:
     
@@ -75,9 +76,17 @@ class ELA_APP:
         # ensure patterns are provided as a tuple/list so GTK/Tk shows files
         # corrected: added filetypes parameter as a list of tuples
         file_path = filedialog.askopenfilename(initialdir = "/",
-                                               filetypes=[("Image Files", ("*.jpg", "*.jpeg", "*.png")), ("All files", "*")])
+                                               filetypes=[("Image Files", ("*.jpg", "*.jpeg", "*.png", "*.pdf")), ("All files", "*")])
         if not file_path:
             return
+        
+        # checjk if the file is file pdf convert to high quality png
+        if file_path.lower().endswith('.pdf'):
+            pages = convert_from_path(file_path, dpi=300)
+            if pages:
+                temp_image_path = "temp_converted_image.png"
+                pages[0].save(temp_image_path, 'PNG')
+                file_path = temp_image_path
 
         self.original_path = file_path
         # store the opened original image for later resizing/display
